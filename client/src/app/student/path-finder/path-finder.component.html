@@ -1,0 +1,76 @@
+<div class="finder-container">
+  <div class="finder-header">
+    <h2>Find Your Learning Path</h2>
+    <a routerLink="/login" class="instructor-link">Instructor Dashboard ↗</a>
+  </div>
+
+  <form class="finder-form" [formGroup]="pathForm" (ngSubmit)="onSubmit()">
+    <div class="glass-card form-card step-card">
+      <h3>Step 1: Choose an Instructor</h3>
+      <div class="form-group">
+        <div class="select-wrapper">
+          <select
+            formControlName="instructorId"
+            (change)="onInstructorSelect($event)"
+          >
+            <option value="" disabled>[Select an Instructor]</option>
+            <option *ngFor="let i of instructors$ | async" [value]="i.id">
+              {{ i.email }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="glass-card form-card step-card"
+      *ngIf="pathForm.get('goalTopic')?.enabled"
+    >
+      <h3>Step 2: What is your goal?</h3>
+      <div class="form-group">
+        <div class="select-wrapper">
+          <select formControlName="goalTopic">
+            <option value="" disabled>[Select your Goal Topic]</option>
+            <option *ngFor="let topic of topics" [value]="topic.id">
+              {{ topic.title }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="glass-card form-card step-card"
+      *ngIf="pathForm.get('goalTopic')?.enabled"
+    >
+      <h3>Step 3: What do you already know?</h3>
+      <p class="hint-text">
+        (Check all that apply. It's okay to leave this blank!)
+      </p>
+      <div class="checkbox-list" formArrayName="knownTopics">
+        <label
+          *ngFor="let topic of topics; let i = index"
+          class="checkbox-label"
+        >
+          <input type="checkbox" [formControlName]="i" />
+          <span>{{ topic.title }}</span>
+        </label>
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="pathForm.invalid || isLoading"
+      class="btn-primary"
+    >
+      {{ isLoading ? "Generating..." : "Generate My Path" }}
+    </button>
+  </form>
+
+  <app-path-result
+    [path]="generatedPath"
+    [isLoading]="isLoading"
+    [errorMessage]="errorMessage"
+  >
+  </app-path-result>
+</div>

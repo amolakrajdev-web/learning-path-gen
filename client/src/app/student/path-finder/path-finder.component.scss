@@ -1,0 +1,87 @@
+:host {
+  display: block;
+}
+
+.finder-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem 3rem;
+
+  /* Staggered fade-in for student page */
+  & > * {
+    opacity: 0;
+    animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  .finder-header {
+    animation-delay: 0.1s;
+  }
+  .finder-form {
+    animation-delay: 0.2s;
+  }
+}
+
+.finder-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+.finder-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+// Custom styling for the step cards
+.step-card {
+  h3 {
+    color: var(--accent-primary);
+    font-weight: 700;
+  }
+}
+
+// Checkbox styling
+.checkbox-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-fluid);
+  color: var(--text-secondary);
+
+  &:hover {
+    border-color: var(--accent-primary);
+  }
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent-primary);
+  }
+
+  span {
+    transition: var(--transition-fluid);
+  }
+  input[type="checkbox"]:checked + span {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+}

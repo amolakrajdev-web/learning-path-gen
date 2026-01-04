@@ -1,0 +1,39 @@
+<div class="result-container">
+  <h4>Your Learning Path</h4>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading">
+    <p>Generating your path...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="!isLoading && errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Success State: Path Found -->
+  <div *ngIf="!isLoading && path && path.length > 0">
+    <ol class="path-list">
+      <li *ngFor="let topic of path" class="path-item">
+        <strong>{{ topic.title }}</strong>
+        <p>{{ topic.description }}</p>
+        <a
+          *ngIf="topic.resources_url"
+          [href]="topic.resources_url"
+          target="_blank"
+          rel="noopener"
+        >
+          Go to resource ↗
+        </a>
+      </li>
+    </ol>
+  </div>
+
+  <!-- Success State: Path is Empty (they know it all) -->
+  <div *ngIf="!isLoading && path && path.length === 0 && !errorMessage">
+    <p class="congrats-message">
+      You already know all the prerequisites for this topic! You are ready to
+      start.
+    </p>
+  </div>
+</div>

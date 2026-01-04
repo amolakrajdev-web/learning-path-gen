@@ -1,0 +1,428 @@
+/* 1. Import Vis-Network CSS */
+@import "vis-network/styles/vis-network.min.css";
+
+/* 2. Define Our "Deep Glass" Design System */
+:root {
+  --font-main: "Inter", sans-serif;
+
+  /* Palette: Deep, Dark, Vibrant */
+  --bg-deep-dark: #050508; /* Deeper black */
+  --glass-bg: rgba(15, 10, 25, 0.6); /* Darker, more purple, more translucent */
+  --glass-border: rgba(255, 255, 255, 0.05); /* More subtle border */
+  --text-primary: #f0f4f8;
+  --text-secondary: #a0a0b0;
+  --text-tertiary: #6b7280; /* For hints */
+
+  /* Accent: "Cyberpunk Pink" + "Deep Purple" */
+  --accent-primary: #db2777; /* Vibrant Neon Pink */
+  --accent-secondary: #8b5cf6; /* Deep Vibrant Purple */
+
+  /* Glows & Shadows */
+  --glow-primary: 0 0 15px 0px var(--accent-primary);
+  --glow-primary-hover: 0 0 25px 5px rgba(219, 39, 119, 0.7);
+  --shadow-soft: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  /* UI Colors */
+  --input-bg: rgba(0, 0, 0, 0.2);
+  --input-border: rgba(255, 255, 255, 0.1);
+  --error-color: #ff4d4d;
+  --error-bg: rgba(255, 77, 77, 0.1);
+
+  /* Fluid Design */
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+  --transition-fluid: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 3. Global Reset & Typography (FIX FOR CLASHING TEXT) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-deep-dark);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography & Spacing Fix */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+  line-height: 1.3;
+  margin-bottom: 0.75rem; /* Fixes text clashing */
+}
+h1 {
+  font-size: 2.25rem;
+  margin-bottom: 1.5rem;
+}
+h2 {
+  font-size: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+h4 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+p,
+.hint-text {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1rem; /* Fixes text clashing */
+}
+.hint-text {
+  font-size: 0.9rem;
+  color: var(--text-tertiary);
+}
+
+label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition-fluid);
+  &:hover {
+    text-decoration: underline;
+    filter: brightness(1.2);
+  }
+}
+
+/* 4. Abstract Background "Blobs" (More Fluid) */
+.blob-1,
+.blob-2 {
+  position: fixed;
+  width: 50vw;
+  height: 50vw;
+  max-width: 600px;
+  max-height: 600px;
+  border-radius: 50%;
+  z-index: -1;
+  opacity: 0.15;
+  filter: blur(120px);
+  animation: blob-move 30s linear infinite;
+}
+.blob-1 {
+  background: var(--accent-primary);
+  top: -20%;
+  left: -20%;
+  animation-direction: alternate;
+}
+.blob-2 {
+  background: var(--accent-secondary);
+  bottom: -20%;
+  right: -20%;
+}
+
+@keyframes blob-move {
+  0% {
+    transform: rotate(0deg) scale(1) translateX(0);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.2) translateX(50px);
+  }
+  100% {
+    transform: rotate(360deg) scale(1) translateX(0);
+  }
+}
+
+/*
+=================================
+5. GLOBAL REUSABLE CLASSES (THEME)
+=================================
+*/
+
+/* "Million Dollar" Glass Card */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-soft);
+  width: 100%;
+  transition: var(--transition-fluid);
+
+  &:hover {
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.form-card {
+  padding: 1.5rem 2rem;
+  h3,
+  h4 {
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 1rem;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem; /* Fixes spacing */
+}
+
+/* "Million Dollar" Inputs & Textareas */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-family: var(--font-main);
+  transition: var(--transition-fluid);
+
+  &::placeholder {
+    color: var(--text-tertiary);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: var(--glow-primary);
+    background: rgba(219, 39, 119, 0.05);
+  }
+}
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* FIX: "Million Dollar" Dropdown (Select) */
+.select-wrapper {
+  position: relative;
+  display: grid; /* Use grid to stack elements */
+
+  /* 1. The custom arrow icon */
+  &::after {
+    content: "v"; /* Simple, sharp chevron */
+    position: absolute;
+    right: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%) scale(0.8);
+    color: var(--text-secondary);
+    font-size: 1rem;
+    pointer-events: none; /* Click through the arrow */
+    transition: var(--transition-fluid);
+  }
+
+  &:hover::after {
+    color: var(--accent-primary);
+  }
+
+  /* 2. The (now hidden) select box */
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-md);
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-family: var(--font-main);
+    transition: var(--transition-fluid);
+    cursor: pointer;
+    grid-area: 1 / 1; /* Stack in the same cell */
+
+    &:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: var(--glow-primary);
+      background: rgba(219, 39, 119, 0.05);
+    }
+
+    /* 3. Style the native dropdown options */
+    option {
+      background: var(--bg-deep-dark);
+      color: var(--text-primary);
+      padding: 1rem;
+    }
+  }
+}
+
+/* FIX: "Million Dollar" Button (Capsule, Animated Gradient) */
+.btn-primary {
+  width: 100%;
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-full);
+  margin-bottom: 1rem;
+
+  /* Vibrant Gradient */
+  background: linear-gradient(
+    90deg,
+    var(--accent-secondary) 0%,
+    var(--accent-primary) 100%
+  );
+  background-size: 200% auto;
+
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+
+  cursor: pointer;
+  transition: var(--transition-fluid);
+  margin-top: 0.5rem; /* Fixes spacing */
+
+  &:hover {
+    background-position: right center; /* Animate gradient */
+    box-shadow: var(--glow-primary-hover);
+    transform: translateY(-3px) scale(1.02);
+  }
+
+  &:active {
+    transform: translateY(-1px) scale(1);
+  }
+
+  &:disabled {
+    background: #333;
+    color: var(--text-tertiary);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+/* Global Error/Hint/List Styles */
+.error-message {
+  color: var(--error-color);
+  background: var(--error-bg);
+  border: 1px solid var(--error-color);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 1rem; /* Fixes spacing */
+}
+
+.list-card {
+  max-height: 400px;
+  overflow-y: auto;
+}
+.topic-list,
+.edge-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.topic-item,
+.edge-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: var(--transition-fluid);
+
+  /* Micro-animation */
+  &:hover {
+    border-color: var(--accent-primary);
+    transform: translateX(4px);
+    background: rgba(219, 39, 119, 0.05);
+  }
+}
+.edge-item {
+  .topic-name {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .arrow {
+    font-size: 1.2rem;
+    color: var(--accent-primary);
+    margin: 0 0.75rem;
+    font-weight: 700;
+  }
+}
+.delete-button {
+  background: var(--error-bg);
+  color: var(--error-color);
+  border: 1px solid var(--error-color);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0;
+  transition: var(--transition-fluid);
+
+  &:hover {
+    background: var(--error-color);
+    color: var(--bg-deep-dark);
+    box-shadow: 0 0 10px 0 var(--error-color);
+    transform: scale(1.1);
+  }
+}
+
+/* Staggered Fade-in Animation for path items */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root {
+  /* Define heights for our fixed elements */
+  --header-height: 70px;
+  --footer-height: 50px;
+}
+
+/* This creates the "see-through" effect.
+  We push the main content down from the top and up from the bottom
+  so it doesn't get hidden *behind* our translucent header/footer.
+*/
+.main-content-area {
+  position: relative; /* For stacking context */
+  z-index: 1; /* Sit above blobs, below header/footer */
+  min-height: 100vh;
+  padding-top: var(--header-height);
+  padding-bottom: var(--footer-height);
+}

@@ -1,0 +1,33 @@
+.main-footer {
+  /* --- The "Translucent Mirror" Effect --- */
+  background: rgba(10, 10, 15, 0.6);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-top: 1px solid var(--glass-border);
+
+  /* --- Positioning --- */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--footer-height);
+  z-index: 1000;
+
+  /* --- Layout --- */
+  display: flex;
+  align-items: center;
+  padding: 0 3rem;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  p {
+    margin: 0;
+  }
+}

@@ -1,0 +1,99 @@
+.result-container {
+  margin-top: 2rem;
+  /* Apply glass-card styles manually */
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-soft);
+  width: 100%;
+
+  /* Animate the container itself */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.3s;
+
+  h4 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 1rem;
+  }
+}
+
+.loading p {
+  text-align: center;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.congrats-message {
+  color: #aaffaa;
+  text-align: center;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.path-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: path-counter;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.path-item {
+  position: relative;
+  padding: 1.25rem;
+  padding-left: 5rem;
+  border: 1px solid var(--glass-border);
+  background: var(--input-bg);
+  border-radius: var(--radius-md);
+  min-height: 80px;
+
+  /* Rich fade-in animation */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+
+  /* Stagger the animation for each step */
+  @for $i from 1 through 10 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.1}s;
+    }
+  }
+
+  &::before {
+    counter-increment: path-counter;
+    content: counter(path-counter);
+    position: absolute;
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    background: var(--glass-bg);
+    border: 1px solid var(--accent-primary);
+    box-shadow: var(--glow-primary);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fluid);
+  }
+
+  &:hover::before {
+    box-shadow: var(--glow-primary-hover);
+    transform: translateY(-50%) scale(1.05);
+  }
+}

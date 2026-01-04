@@ -1,0 +1,178 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="header-content">
+      <h1>Instructor Dashboard</h1>
+      <p class="hint-text" style="text-align: left; margin: 0">
+        Manage your knowledge graph. Create topics and link them with
+        prerequisites.
+      </p>
+    </div>
+    <button (click)="logout()" class="logout-button">Logout</button>
+  </header>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div class="dashboard-content">
+    <div class="column-left">
+      <div class="glass-card">
+        <h3>Knowledge Graph</h3>
+        <p class="hint-text" style="text-align: left; margin: 0 0 1rem 0">
+          This is a live visualization of your curriculum. Nodes are topics and
+          arrows are prerequisites.
+        </p>
+        <app-graph-display [graphData]="graphData"></app-graph-display>
+      </div>
+
+      <div class="glass-card list-card">
+        <h3>Prerequisite Links</h3>
+        <div *ngIf="graphData">
+          <ul class="edge-list" *ngIf="graphData.edges.length > 0">
+            <li *ngFor="let edge of graphData.edges" class="edge-item">
+              <div>
+                <span class="topic-name">{{
+                  getTopicTitle(edge.source_topic_id)
+                }}</span>
+                <span class="arrow">→</span>
+                <span class="topic-name">{{
+                  getTopicTitle(edge.target_topic_id)
+                }}</span>
+              </div>
+              <button
+                (click)="onEdgeDelete(edge.id)"
+                class="delete-button"
+                title="Delete Link"
+              >
+                ×
+              </button>
+            </li>
+          </ul>
+          <p *ngIf="graphData.edges.length === 0" class="hint-text">
+            No links created yet. Use the "Define Prerequisite" form to connect
+            two topics.
+          </p>
+        </div>
+        <p *ngIf="!graphData && !errorMessage" class="hint-text">
+          Loading links...
+        </p>
+      </div>
+    </div>
+
+    <div class="column-right">
+      <div class="glass-card form-card">
+        <h4>Define Prerequisite</h4>
+        <div *ngIf="graphData">
+          <form [formGroup]="edgeForm" (ngSubmit)="onEdgeSubmit()">
+            <div class="form-group">
+              <label for="source">1. Prerequisite (Must Know)</label>
+              <div class="select-wrapper">
+                <select id="source" formControlName="source_topic_id">
+                  <option value="" disabled>[Select Prerequisite]</option>
+                  <option
+                    *ngFor="let topic of graphData.nodes"
+                    [value]="topic.id"
+                  >
+                    {{ topic.title }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="target">2. Target Topic (To Be Learned)</label>
+              <div class="select-wrapper">
+                <select id="target" formControlName="target_topic_id">
+                  <option value="" disabled>[Select Target Topic]</option>
+                  <option
+                    *ngFor="let topic of graphData.nodes"
+                    [value]="topic.id"
+                  >
+                    {{ topic.title }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              [disabled]="edgeForm.invalid"
+              class="btn-primary"
+            >
+              Create Link
+            </button>
+            <p *ngIf="graphData.nodes.length < 2" class="hint-text">
+              Create at least two topics before you can link them.
+            </p>
+          </form>
+        </div>
+        <p *ngIf="!graphData && !errorMessage" class="hint-text">
+          Loading form...
+        </p>
+      </div>
+
+      <div class="glass-card form-card">
+        <h4>Create New Topic</h4>
+        <form [formGroup]="topicForm" (ngSubmit)="onTopicSubmit()">
+          <div class="form-group">
+            <label for="title">Title</label>
+            <input
+              id="title"
+              type="text"
+              formControlName="title"
+              placeholder="e.g., React Hooks"
+            />
+          </div>
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea
+              id="description"
+              formControlName="description"
+              placeholder="e.g., Covers useState, useEffect..."
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label for="resources_url">Resource URL</label>
+            <input
+              id="resources_url"
+              type="text"
+              formControlName="resources_url"
+              placeholder="https://react.dev/..."
+            />
+          </div>
+          <button
+            type="submit"
+            [disabled]="topicForm.invalid"
+            class="btn-primary"
+          >
+            Create Topic
+          </button>
+        </form>
+      </div>
+
+      <div class="glass-card list-card">
+        <h4>Manage Topics</h4>
+        <div *ngIf="graphData">
+          <ul class="topic-list" *ngIf="graphData.nodes.length > 0">
+            <li *ngFor="let topic of graphData.nodes" class="topic-item">
+              <span>{{ topic.title }}</span>
+              <button
+                (click)="onTopicDelete(topic.id)"
+                class="delete-button"
+                title="Delete Topic"
+              >
+                ×
+              </button>
+            </li>
+          </ul>
+          <p *ngIf="graphData.nodes.length === 0" class="hint-text">
+            No topics created yet. Add one above to get started.
+          </p>
+        </div>
+        <p *ngIf="!graphData && !errorMessage" class="hint-text">
+          Loading topics...
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
