@@ -1,4 +1,4 @@
 export const environment = {
-  production: false,
-  apiUrl: 'http://localhost:3000/api', // Our Node.js server URL
+  production: true,
+  apiUrl: 'https://learning-path-backend.vercel.app/api', // Our Node.js server URL
 };
